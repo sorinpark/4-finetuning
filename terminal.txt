@@ -1,0 +1,32 @@
+from google.colab import drive
+drive.mount('/content/drive')
+
+!cd '/content/drive/MyDrive/git'
+
+# 4. Git 유저 정보 설정 (본인 깃허브 정보로 변경 필수!)
+!git config --global user.email "sorin0328@naver.com"
+!git config --global user.name "sorinpark"
+
+!git config --global --list
+
+# 1. 위치 재확인
+%cd /content/drive/MyDrive/git
+
+# 2. 끝에 슬래시랑 공백 싹 제거한 정확한 주소로 클론 (한 줄로 정확히 실행)
+!git clone https://github.com/HateSlop/4-finetuning.git
+
+# 3. 폴더 잘 생겼는지 확인
+!ls
+
+# 4. 폴더 안으로 이동
+%cd 5-finetuning
+
+# 5. 브랜치 생성하기
+!git checkout -b dev
+
+!pip install nbstripout
+!nbstripout huggingface_basics.ipynb transformer.ipynb
+
+from transformers import AutoModel
+base_model_id = 'bert-base-uncased'
+base_model = AutoModel.from_pretrained(base_model_id)
